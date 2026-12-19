@@ -1,0 +1,11 @@
+# Development
+node_modules/
+
+# Exports contain your personal bookmarks and notes
+stash-*.json
+skool-bookmarks-*.json
+
+*.zip
+*.crx
+*.pem
+.DS_Store

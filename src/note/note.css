@@ -1,0 +1,10 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sb-bg); color: var(--sb-fg); font: 14px/1.4 system-ui, sans-serif; }
+form { display: flex; gap: 8px; height: 38px; padding: 2px; }
+input { flex: 1; min-width: 0; font: inherit; color: inherit; background: var(--sb-bg); border: 1px solid color-mix(in srgb, var(--sb-dim) 45%, var(--sb-bg)); border-radius: 8px; padding: 0 10px; }
+input::placeholder { color: var(--sb-dim); }
+form button { font: inherit; font-size: 13px; font-weight: 600; border: 0; border-radius: 8px; padding: 0 12px; background: var(--sb-accent); color: var(--sb-on); cursor: pointer; }
+:focus-visible { outline: 2px solid var(--sb-tint-fg); outline-offset: 0; }
+p { margin: 0; padding: 9px 2px; font-weight: 600; color: var(--sb-tint-fg); }
+#offers { display: flex; gap: 6px; height: 30px; align-items: center; padding: 4px 2px 0; overflow: hidden; font-size: 12.5px; color: var(--sb-dim); }
+#offers button { font: inherit; font-weight: 600; border: 0; border-radius: 12px; padding: 3px 9px; background: var(--sb-tint); color: var(--sb-tint-fg); cursor: pointer; white-space: nowrap; }

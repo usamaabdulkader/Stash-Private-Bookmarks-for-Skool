@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" class="sb-app">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Stash</title><link rel="stylesheet" href="../core/themes.css"><link rel="stylesheet" href="popup.css"></head>
+<body>
+<header>
+  <div class="top">
+    <img class="logo" width="28" height="28" alt=""><h1>Stash</h1>
+    <button id="expand" class="icon" title="Open in a full tab" aria-label="Open in a full tab"></button>
+    <button id="more" class="icon" title="Options" aria-label="Options" aria-expanded="false" aria-controls="menu"></button>
+  </div>
+  <div id="menu" hidden>
+    <label>Sort by <select id="sort"><option value="new">Newest</option><option value="old">Oldest</option><option value="az">A to Z</option></select></label>
+    <button id="export" class="text">Export</button><button id="import" class="text">Import</button>
+    <div id="themes" role="radiogroup" aria-label="Theme"><span>Theme <b id="themeName"></b></span></div>
+    <input id="file" type="file" accept="application/json,.json" hidden>
+  </div>
+  <div id="here" hidden><div><small id="hereLabel"></small><strong id="hereTitle"></strong></div><button id="hereSave" class="main">Stash</button></div>
+  <input id="q" type="search" placeholder="Search your stash" aria-label="Search your stash">
+  <div id="chips" role="group" aria-label="Filter by type"></div>
+  <div id="tags" role="group" aria-label="Filter by tag" hidden></div>
+  <div id="tagTools" hidden></div>
+</header>
+<main><div id="list"></div>
+  <div id="empty" hidden><img class="logo" width="72" height="72" alt=""><strong></strong><p></p></div></main>
+<footer><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+  <span id="status" role="status"></span><button id="undo" class="text" hidden>Undo</button></footer>
+<script src="../core/text.js"></script>
+<script src="../core/store.js"></script>
+<script src="../core/themes.js"></script>
+<script src="../core/tags.js"></script>
+<script src="../sites/sites.js"></script>
+<script src="../sites/skool.js"></script>
+<script src="../core/backup.js"></script>
+<script src="../window/dom.js"></script>
+<script src="../window/status.js"></script>
+<script src="../window/tags.js"></script>
+<script src="../window/list.js"></script>
+<script src="../window/current.js"></script>
+<script src="../window/options.js"></script>
+<script src="../window/main.js"></script>
+</body></html>

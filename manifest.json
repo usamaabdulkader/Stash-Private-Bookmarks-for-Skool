@@ -1,0 +1,72 @@
+{
+  "manifest_version": 3,
+  "name": "Stash - Private Bookmarks for Skool",
+  "short_name": "Stash",
+  "version": "2.4.0",
+  "description": "Save Skool posts, lessons and communities, only on your computer. Unofficial; not affiliated with Skool.",
+  "permissions": [
+    "storage"
+  ],
+  "minimum_chrome_version": "110",
+  "icons": {
+    "16": "icons/16.png",
+    "32": "icons/32.png",
+    "48": "icons/48.png",
+    "128": "icons/128.png"
+  },
+  "action": {
+    "default_popup": "src/window/popup.html",
+    "default_title": "Stash",
+    "default_icon": {
+      "16": "icons/16.png",
+      "32": "icons/32.png"
+    }
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+B"
+      }
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.skool.com/*",
+        "https://skool.com/*"
+      ],
+      "js": [
+        "src/core/text.js",
+        "src/core/store.js",
+        "src/core/themes.js",
+        "src/sites/sites.js",
+        "src/sites/skool.js",
+        "src/page/button.js",
+        "src/page/card.js",
+        "src/page/main.js"
+      ],
+      "css": [
+        "src/core/themes.css",
+        "src/page/page.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'; frame-ancestors https://www.skool.com https://skool.com"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "src/note/note.html"
+      ],
+      "matches": [
+        "https://www.skool.com/*",
+        "https://skool.com/*"
+      ]
+    }
+  ],
+  "background": {
+    "service_worker": "src/background.js"
+  }
+}

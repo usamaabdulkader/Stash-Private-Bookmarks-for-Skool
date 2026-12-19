@@ -1,0 +1,42 @@
+.sb-card-btn, .sb-fab, .sb-toast, .sb-toast button { all: unset; box-sizing: border-box; font-family: system-ui, sans-serif; }
+.sb-card-btn, .sb-fab { cursor: pointer; display: inline-flex; align-items: center; }
+.sb-card-btn svg, .sb-fab svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; flex: none; }
+
+.sb-card-btn { flex: none; gap: 6px; height: 32px; margin: 0 0 0 auto; padding: 0 10px; border-radius: 16px; color: #66697a; font-size: 13px; font-weight: 600; white-space: nowrap; }
+.sb-card-btn:hover { background: var(--sb-panel); color: var(--sb-tint-fg); }
+.sb-card-btn[aria-pressed="true"] { background: var(--sb-tint); color: var(--sb-tint-fg); }
+.sb-card-btn[aria-pressed="true"] svg { fill: #f9c63f; stroke: var(--sb-tint-fg); }
+
+.sb-fab { position: fixed; left: 20px; bottom: 20px; z-index: 2147483000; gap: 8px; height: 44px; padding: 0 18px 0 14px; border-radius: 22px;
+  background: var(--sb-accent); color: var(--sb-on); font-size: 14px; font-weight: 600; box-shadow: 0 4px 16px rgba(11,20,64,.3); }
+.sb-fab:hover { background: color-mix(in srgb, var(--sb-accent) 87%, #000); }
+.sb-fab[aria-pressed="true"] { background: var(--sb-fg); color: #fff; }
+.sb-fab[aria-pressed="true"] svg { fill: #f9c63f; stroke: #f9c63f; }
+
+.sb-toast { position: fixed; left: 20px; bottom: 76px; z-index: 2147483001; display: block; width: 320px; max-width: calc(100vw - 40px); padding: 12px 14px; border-radius: 14px;
+  background: var(--sb-bg); color: var(--sb-fg); border: 1px solid color-mix(in srgb, var(--sb-dim) 28%, var(--sb-bg)); font-size: 14px; box-shadow: 0 10px 32px rgba(11,20,64,.22); animation: sb-in .18s ease-out; }
+.sb-toast-row { display: flex; align-items: center; gap: 10px; min-height: 32px; font-weight: 600; }
+.sb-toast-row span { flex: 1; }
+.sb-toast button { cursor: pointer; color: var(--sb-tint-fg); font-size: 13px; font-weight: 600; padding: 6px 8px; border-radius: 7px; }
+.sb-toast button:hover { background: var(--sb-panel); }
+.sb-toast iframe { display: block; width: 100%; height: 70px; margin-top: 10px; border: 0; border-radius: 8px; background: var(--sb-bg); }
+.sb-card-btn:focus-visible, .sb-fab:focus-visible, .sb-toast button:focus-visible { outline: 2px solid var(--sb-tint-fg); outline-offset: 2px; }
+
+.sb-peel { width: 32px; height: 32px; flex: none; overflow: hidden; border-radius: 7px; }
+.sb-peel-top { fill: var(--sb-icon); }
+.sb-peel-under { fill: var(--sb-icon-under); }
+.sb-peel-flap { fill: var(--sb-icon-fold); }
+.sb-fold { transform-origin: 64px 64px; animation: sb-fold 1.15s ease-in-out both; }
+.sb-mark { animation: sb-mark 1.15s ease-in-out both; }
+.sb-tick { stroke-dasharray: 40; animation: sb-tick .3s 1.05s ease-out both; }
+@keyframes sb-in { from { opacity: 0; transform: translateY(8px); } }
+@keyframes sb-fold { 0% { transform: scale(0); } 35%, 70% { transform: scale(1); } 100% { transform: scale(0); } }
+@keyframes sb-mark { 0%, 30% { transform: translate(14px, 14px); } 60%, 100% { transform: none; } }
+@keyframes sb-tick { from { stroke-dashoffset: 40; } to { stroke-dashoffset: 0; } }
+
+@media (max-width: 900px) { .sb-card-btn { padding: 0 7px; } .sb-card-btn span { display: none; } }
+@media (prefers-reduced-motion: reduce) { .sb-toast, .sb-mark, .sb-tick { animation: none; } .sb-peel-top { fill: var(--sb-icon); }
+.sb-peel-under { fill: var(--sb-icon-under); }
+.sb-peel-flap { fill: var(--sb-icon-fold); }
+.sb-fold { display: none; } }
+@media print { .sb-card-btn, .sb-fab, .sb-toast { display: none; } }
